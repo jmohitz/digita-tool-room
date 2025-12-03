@@ -1,0 +1,25 @@
+{
+    "modelType": "Submodel",
+    "idShort": "ServiceRequest",
+    "id": "https://wzb-berger.de/ids/sm/ServiceRequest",
+    "kind": "Instance",
+    "description": [
+        {
+            "language": "en",
+            "text": "Customer-submitted service requests, maintenance logs, and issue reports"
+        }
+    ],
+    "submodelElements": [
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "Requests",
+            "value": [],
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Collection of all service requests for this tool"
+                }
+            ]
+        }
+    ]
+}

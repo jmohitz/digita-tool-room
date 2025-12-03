@@ -1,0 +1,22 @@
+{
+    "modelType": "Submodel",
+    "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+            {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/ZVEI/TechnicalData/HandoverDocumentation/1/1"
+            }
+        ]
+    },
+    "idShort": "HandoverDocumentation",
+    "id": "https://wzb-berger.de/ids/sm/HandoverDocumentation",
+    "kind": "Instance",
+    "submodelElements": [
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "Documents",
+            "value": []
+        }
+    ]
+}

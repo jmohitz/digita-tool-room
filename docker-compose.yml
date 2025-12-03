@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # Eclipse BaSyx AAS Server - Hosts digital twin shells and submodels
+  basyx-aas-server:
+    image: eclipsebasyx/aas-server:1.5.1
+    container_name: basyx-aas-server
+    ports:
+      - "4001:4001"
+    environment:
+      - BaSyxContext=/aasServer
+      - BaSyxAASServerBackend=InMemory
+    networks:
+      - digital-tool-room
+    restart: unless-stopped
+
+  # Eclipse BaSyx Registry - Directory service for AAS discovery
+  basyx-registry:
+    image: eclipsebasyx/aas-registry:1.5.1
+    container_name: basyx-registry
+    ports:
+      - "4000:4000"
+    environment:
+      - BaSyxContext=/registry
+      - BaSyxRegistry=InMemory
+    networks:
+      - digital-tool-room
+    restart: unless-stopped
+
+  # Eclipse BaSyx AAS Web UI - Development tool for inspecting AAS
+  basyx-aas-gui:
+    image: eclipsebasyx/aas-gui:v2
+    container_name: basyx-aas-gui
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_AAS_REGISTRY_PATH=http://localhost:4000/registry
+      - VITE_AAS_SERVER_PATH=http://localhost:4001/aasServer
+      - VITE_SUBMODEL_REGISTRY_PATH=http://localhost:4000/registry
+    networks:
+      - digital-tool-room
+    depends_on:
+      - basyx-aas-server
+      - basyx-registry
+    restart: unless-stopped
+
+  # PostgreSQL - Mock ProLeiS MES Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: proleis-mock-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=proleis
+      - POSTGRES_USER=proleis
+      - POSTGRES_PASSWORD=proleis123
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./backend/mock-proleis/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./backend/mock-proleis/seed-data.sql:/docker-entrypoint-initdb.d/02-seed-data.sql
+    networks:
+      - digital-tool-room
+    restart: unless-stopped
+
+  # Adminer - Database management UI
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - digital-tool-room
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+networks:
+  digital-tool-room:
+    driver: bridge
+
+volumes:
+  postgres-data:

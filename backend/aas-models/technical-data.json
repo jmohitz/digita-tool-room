@@ -1,0 +1,107 @@
+{
+    "modelType": "Submodel",
+    "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+            {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/ZVEI/TechnicalData/Submodel/1/2"
+            }
+        ]
+    },
+    "idShort": "TechnicalData",
+    "id": "https://wzb-berger.de/ids/sm/TechnicalData",
+    "kind": "Instance",
+    "submodelElements": [
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "GeneralInformation",
+            "value": [
+                {
+                    "modelType": "Property",
+                    "idShort": "ToolType",
+                    "valueType": "xs:string",
+                    "value": ""
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "OrderNumber",
+                    "valueType": "xs:string",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "Dimensions",
+            "value": [
+                {
+                    "modelType": "Property",
+                    "idShort": "Length",
+                    "valueType": "xs:double",
+                    "value": "0",
+                    "unit": "mm"
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "Width",
+                    "valueType": "xs:double",
+                    "value": "0",
+                    "unit": "mm"
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "Height",
+                    "valueType": "xs:double",
+                    "value": "0",
+                    "unit": "mm"
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "Weight",
+                    "valueType": "xs:double",
+                    "value": "0",
+                    "unit": "kg"
+                }
+            ]
+        },
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "MaterialSpecifications",
+            "value": [
+                {
+                    "modelType": "Property",
+                    "idShort": "SteelGrade",
+                    "valueType": "xs:string",
+                    "value": ""
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "Hardness",
+                    "valueType": "xs:string",
+                    "value": "",
+                    "unit": "HRC"
+                }
+            ]
+        },
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "ProductionData",
+            "value": [
+                {
+                    "modelType": "Property",
+                    "idShort": "CavityCount",
+                    "valueType": "xs:integer",
+                    "value": "0"
+                },
+                {
+                    "modelType": "Property",
+                    "idShort": "CycleTime",
+                    "valueType": "xs:double",
+                    "value": "0",
+                    "unit": "seconds"
+                }
+            ]
+        }
+    ]
+}

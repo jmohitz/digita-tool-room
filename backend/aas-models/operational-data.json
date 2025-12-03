@@ -1,0 +1,85 @@
+{
+    "modelType": "Submodel",
+    "idShort": "OperationalData",
+    "id": "https://wzb-berger.de/ids/sm/OperationalData",
+    "kind": "Instance",
+    "description": [
+        {
+            "language": "en",
+            "text": "Real-time operational data from ProLeiS MES system"
+        }
+    ],
+    "submodelElements": [
+        {
+            "modelType": "Property",
+            "idShort": "CurrentProcess",
+            "valueType": "xs:string",
+            "value": "Unknown",
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Current manufacturing process stage"
+                }
+            ]
+        },
+        {
+            "modelType": "Property",
+            "idShort": "CompletionPercentage",
+            "valueType": "xs:integer",
+            "value": "0",
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Overall completion percentage (0-100)"
+                }
+            ]
+        },
+        {
+            "modelType": "Property",
+            "idShort": "Status",
+            "valueType": "xs:string",
+            "value": "In Production",
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Overall tool status: In Production, Delivered, In Maintenance"
+                }
+            ]
+        },
+        {
+            "modelType": "Property",
+            "idShort": "LastUpdated",
+            "valueType": "xs:dateTime",
+            "value": "",
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Timestamp of last data update from ProLeiS"
+                }
+            ]
+        },
+        {
+            "modelType": "Property",
+            "idShort": "CurrentOperator",
+            "valueType": "xs:string",
+            "value": "",
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Operator currently working on the tool"
+                }
+            ]
+        },
+        {
+            "modelType": "SubmodelElementCollection",
+            "idShort": "ProcessHistory",
+            "value": [],
+            "description": [
+                {
+                    "language": "en",
+                    "text": "Historical record of completed manufacturing processes"
+                }
+            ]
+        }
+    ]
+}
